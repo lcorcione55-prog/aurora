@@ -1,0 +1,84 @@
+name: Release 0.3.7
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Attach release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          fetch_part() {
+            name="$1"; page="$2"
+            direct=$(curl -fsSL --retry 5 --retry-delay 3 -m 60 "https://tmpfiles.org/$page" | grep -oE 'https://tmpfiles\.org/dl/[^"]+' | head -n 1)
+            test -n "$direct"
+            curl -fsSL --retry 5 --retry-delay 3 -m 180 -o "work/$name" "$direct"
+          }
+          fetch_part a0 "wCA4kac3K5yD/aurora-0.3.7-arm64-mac.zip.part0"
+          fetch_part a1 "wyAlkhcYKPQe/aurora-0.3.7-arm64-mac.zip.part1"
+          fetch_part a2 "wlAvkMcHKjOo/aurora-0.3.7-arm64-mac.zip.part2"
+          fetch_part b0 "wcAukocIKZrF/aurora-0.3.7-mac.zip.part0"
+          fetch_part b1 "wQARkLcQKYsT/aurora-0.3.7-mac.zip.part1"
+          fetch_part b2 "wrAHk6cQKI4k/aurora-0.3.7-mac.zip.part2"
+          cat > expected.txt <<'PART_EOF'
+          d3538613d363aa16968b29ef40ba57db2c6a276bfd916cfa6792b1789a793346  work/a0
+          fc14358e6d6a9be42bba20bbc6f7e9098055219a82e39bd6287a9317906881ab  work/a1
+          68da59684fe6fa44b512c301a8530f514d86a4ccb85bd878ae38150e1e50f201  work/a2
+          f565577341ad09d61183e670ef6ff4721062ddccd644b7dc51464a5b98e77142  work/b0
+          8be2b00de214f483f0a20e70aa457a64a17ef03baea65ebed1af97fe04b9dddd  work/b1
+          70a64c7966cc7f06e2ffc0442df44558f88b76e990b952f3deeb2acdc1f35371  work/b2
+          PART_EOF
+          sha256sum -c expected.txt
+          cat work/a0 work/a1 work/a2 > Aurora-0.3.7-arm64-mac.zip
+          cat work/b0 work/b1 work/b2 > Aurora-0.3.7-mac.zip
+          cat > final.txt <<'FINAL_EOF'
+          f690f63702bfd054bd41241443492b44ca1c28cf08ccea3af7e204d1899d167d  Aurora-0.3.7-arm64-mac.zip
+          ba027773f62b3e8988c8d4fa9efb8d54e38aed83c64a06ce98a0c93e44c7e3ca  Aurora-0.3.7-mac.zip
+          FINAL_EOF
+          sha256sum -c final.txt
+          test "$(stat -c %s Aurora-0.3.7-arm64-mac.zip)" = 129860078
+          test "$(stat -c %s Aurora-0.3.7-mac.zip)" = 135950757
+          curl -fsSL --retry 5 --retry-delay 3 -m 60 -o latest.json "https://raw.githubusercontent.com/$REPO/main/latest.json"
+          echo "420b047ac5103d797c73b8e250cb3e507d91de57fad7cbaa1cc566e5f47b2bf4  latest.json" | sha256sum -c -
+          REL_ID=$(gh api "repos/$REPO/releases?per_page=30" --jq '.[] | select(.tag_name == "v0.3.7") | .id' | head -n 1)
+          test -n "$REL_ID"
+          gh api -X POST "repos/$REPO/releases/$REL_ID/assets?name=Aurora-0.3.7-arm64-mac.zip" -H "Content-Type: application/zip" --input Aurora-0.3.7-arm64-mac.zip --jq '.name + " " + (.size | tostring)'
+          gh api -X POST "repos/$REPO/releases/$REL_ID/assets?name=Aurora-0.3.7-mac.zip" -H "Content-Type: application/zip" --input Aurora-0.3.7-mac.zip --jq '.name + " " + (.size | tostring)'
+          gh api -X POST "repos/$REPO/releases/$REL_ID/assets?name=latest.json" -H "Content-Type: application/json" --input latest.json --jq '.name + " " + (.size | tostring)'
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Commit site files
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/site
+          direct=$(curl -fsSL --retry 5 --retry-delay 3 -m 60 "https://tmpfiles.org/wiAwkec7KOm6/site-files.tar.gz" | grep -oE 'https://tmpfiles\.org/dl/[^"]+' | head -n 1)
+          test -n "$direct"
+          curl -fsSL --retry 5 --retry-delay 3 -m 120 -o /tmp/site-files.tar.gz "$direct"
+          echo "84c620f1e5ceee844a4bcc385683199b2233841c534246cce187011f5db7eb73  /tmp/site-files.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/site-files.tar.gz -C /tmp/site
+          cat > /tmp/expected.txt <<'SITE_EOF'
+          bcdc69673722dc7f4020940317b9abe67b9a068bf1c00b00b34a515dd718e0e9  /tmp/site/index.html
+          68bcf613b1b9248c7977995f07325a61dd47710cf45dc8f6615504fcd4e65b14  /tmp/site/install-mac.sh
+          420b047ac5103d797c73b8e250cb3e507d91de57fad7cbaa1cc566e5f47b2bf4  /tmp/site/latest.json
+          SITE_EOF
+          sha256sum -c /tmp/expected.txt
+          cp /tmp/site/index.html index.html
+          cp /tmp/site/install-mac.sh install-mac.sh
+          cp /tmp/site/latest.json latest.json
+          ls -l index.html install-mac.sh latest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html install-mac.sh latest.json
+          if git diff --cached --quiet; then
+            echo "site files already current"
+          else
+            git commit -m "Publish site files for Aurora 0.3.7"
+            git push origin HEAD:main
+          fi
