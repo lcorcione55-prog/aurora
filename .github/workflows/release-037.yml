@@ -7,7 +7,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Attach release assets
+      - name: Attach release zips
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -44,17 +44,17 @@ jobs:
           sha256sum -c final.txt
           test "$(stat -c %s Aurora-0.3.7-arm64-mac.zip)" = 129860078
           test "$(stat -c %s Aurora-0.3.7-mac.zip)" = 135950757
-          curl -fsSL --retry 5 --retry-delay 3 -m 60 -o latest.json "https://raw.githubusercontent.com/$REPO/main/latest.json"
-          echo "420b047ac5103d797c73b8e250cb3e507d91de57fad7cbaa1cc566e5f47b2bf4  latest.json" | sha256sum -c -
           REL_ID=$(gh api "repos/$REPO/releases?per_page=30" --jq '.[] | select(.tag_name == "v0.3.7") | .id' | head -n 1)
           test -n "$REL_ID"
           gh api -X POST "repos/$REPO/releases/$REL_ID/assets?name=Aurora-0.3.7-arm64-mac.zip" -H "Content-Type: application/zip" --input Aurora-0.3.7-arm64-mac.zip --jq '.name + " " + (.size | tostring)'
           gh api -X POST "repos/$REPO/releases/$REL_ID/assets?name=Aurora-0.3.7-mac.zip" -H "Content-Type: application/zip" --input Aurora-0.3.7-mac.zip --jq '.name + " " + (.size | tostring)'
-          gh api -X POST "repos/$REPO/releases/$REL_ID/assets?name=latest.json" -H "Content-Type: application/json" --input latest.json --jq '.name + " " + (.size | tostring)'
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Commit site files
+      - name: Commit site files and attach manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/site
@@ -82,3 +82,6 @@ jobs:
             git commit -m "Publish site files for Aurora 0.3.7"
             git push origin HEAD:main
           fi
+          REL_ID=$(gh api "repos/$REPO/releases?per_page=30" --jq '.[] | select(.tag_name == "v0.3.7") | .id' | head -n 1)
+          test -n "$REL_ID"
+          gh api -X POST "repos/$REPO/releases/$REL_ID/assets?name=latest.json" -H "Content-Type: application/json" --input latest.json --jq '.name + " " + (.size | tostring)'
