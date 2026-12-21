@@ -1,30 +1,29 @@
 {
   "name": "Aurora",
-  "version": "0.3.5",
-  "publishedAt": "2026-12-21T12:40:00.000Z",
+  "version": "0.3.6",
+  "publishedAt": "2026-12-21T20:00:00.000Z",
   "notes": [
-    "Automatic updates now finish. Before, the download reached 100% but never became ready. Aurora now unpacks the update, replaces the old app, and opens the new version.",
-    "Aurora replaces the app from inside the running app. If it cannot, Aurora keeps the old version and shows an error.",
-    "Google sign-in windows now use the Electron identity in page scripts and in network requests, so Google sees one consistent browser.",
-    "Web tabs keep the Chrome identity on normal sites and use the Electron identity on Google sign-in pages.",
+    "Google sign-in no longer crashes the page. Aurora now runs on Electron 45.8.0. Electron 45.8.1 and 45.8.2 can stop a web page with a crash on some sites, and every Aurora build from 0.3.1 to 0.3.5 used Electron 45.8.1.",
+    "The macOS app and all of its helper apps now list every privacy usage key. macOS can ask for Bluetooth, local network, camera, microphone, and location access instead of closing Aurora.",
+    "Web tabs keep the Chrome identity on normal sites and use the Electron identity on Google sign-in pages and sign-in windows.",
     "Aurora checks the file size, SHA-256 hash, version, and macOS signature before it installs an update.",
-    "If the update does not start by itself on version 0.3.4 or older, install 0.3.5 once by hand. Later updates install automatically."
+    "If the update does not start by itself on version 0.3.4 or older, install 0.3.6 once by hand. Version 0.3.5 and later install updates automatically when you quit."
   ],
-  "previous": "Version 0.3.4 added the new Home page. Version 0.3.3 fixed Google sign-in windows and a macOS crash when a sign-in window closed. Version 0.3.2 added automatic updates. Version 0.3.1 fixed the macOS app signature. Version 0.3.0 added macOS builds. Version 0.2.0 added automatic VPN recovery and a downloads panel. Version 0.1.0 added the network shield, built-in Cloudflare WARP VPN, custom proxy, and Google sign-in.",
+  "previous": "Version 0.3.5 finished automatic updates and made Google sign-in use one browser identity. Version 0.3.4 added the new Home page. Version 0.3.3 fixed Google sign-in windows and a macOS crash when a sign-in window closed. Version 0.3.2 added automatic updates. Version 0.3.1 fixed the macOS app signature. Version 0.3.0 added macOS builds. Version 0.2.0 added automatic VPN recovery and a downloads panel. Version 0.1.0 added the network shield, built-in Cloudflare WARP VPN, custom proxy, and Google sign-in.",
   "downloads": {
     "macos-arm64": {
       "label": "macOS · Apple Silicon",
-      "file": "Aurora-0.3.5-arm64-mac.zip",
-      "size": 129859293,
-      "sha256": "ff4c06525d5eeaf51156acafe2b92c59ffb5475656be44cf2baf6503fbd77e49",
-      "url": "https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.5/Aurora-0.3.5-arm64-mac.zip"
+      "file": "Aurora-0.3.6-arm64-mac.zip",
+      "size": 129859285,
+      "sha256": "cbccce9fa19f4b8be7916133d4431e3d86a4fb8d6fbede583e1e5fd4610723c0",
+      "url": "https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.6/Aurora-0.3.6-arm64-mac.zip"
     },
     "macos-x64": {
       "label": "macOS · Intel",
-      "file": "Aurora-0.3.5-mac.zip",
-      "size": 135945132,
-      "sha256": "163ef20b1fa426dc4c4114c462acb355b6c1f75e548588f3fbe31d25d156c236",
-      "url": "https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.5/Aurora-0.3.5-mac.zip"
+      "file": "Aurora-0.3.6-mac.zip",
+      "size": 135949957,
+      "sha256": "ec99d314019ef046a4aa9f5783fe996b43408e57cbd2a5466b5c56d80cedb4ef",
+      "url": "https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.6/Aurora-0.3.6-mac.zip"
     }
   }
 }
