@@ -46,8 +46,15 @@ jobs:
           test "$(stat -c %s Aurora-0.3.7-mac.zip)" = 135950757
           REL_ID=$(gh api "repos/$REPO/releases?per_page=30" --jq '.[] | select(.tag_name == "v0.3.7") | .id' | head -n 1)
           test -n "$REL_ID"
-          gh api -X POST "repos/$REPO/releases/$REL_ID/assets?name=Aurora-0.3.7-arm64-mac.zip" -H "Content-Type: application/zip" --input Aurora-0.3.7-arm64-mac.zip --jq '.name + " " + (.size | tostring)'
-          gh api -X POST "repos/$REPO/releases/$REL_ID/assets?name=Aurora-0.3.7-mac.zip" -H "Content-Type: application/zip" --input Aurora-0.3.7-mac.zip --jq '.name + " " + (.size | tostring)'
+          upload() {
+            file="$1"; type="$2"
+            curl -fsS --retry 5 --retry-delay 3 -m 300 -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "Content-Type: $type" \
+              --data-binary "@$file" "https://uploads.github.com/repos/$REPO/releases/$REL_ID/assets?name=$file" \
+              | jq -r '.name + " " + (.size | tostring)'
+          }
+          upload Aurora-0.3.7-arm64-mac.zip application/zip
+          upload Aurora-0.3.7-mac.zip application/zip
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -84,4 +91,7 @@ jobs:
           fi
           REL_ID=$(gh api "repos/$REPO/releases?per_page=30" --jq '.[] | select(.tag_name == "v0.3.7") | .id' | head -n 1)
           test -n "$REL_ID"
-          gh api -X POST "repos/$REPO/releases/$REL_ID/assets?name=latest.json" -H "Content-Type: application/json" --input latest.json --jq '.name + " " + (.size | tostring)'
+          curl -fsS --retry 5 --retry-delay 3 -m 120 -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" \
+            --data-binary @latest.json "https://uploads.github.com/repos/$REPO/releases/$REL_ID/assets?name=latest.json" \
+            | jq -r '.name + " " + (.size | tostring)'
