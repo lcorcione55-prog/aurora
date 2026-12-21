@@ -11,13 +11,19 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p parts
-          fetch() { curl -fsSL --retry 5 --retry-delay 3 -o "parts/$1" "$2"; }
-          fetch arm64-0 "https://tmpfiles.org/dl/wuArk1Keyfu5/aurora-0.3.6-arm64-mac.zip.part0"
-          fetch arm64-1 "https://tmpfiles.org/dl/wpALkPKxyNri/aurora-0.3.6-arm64-mac.zip.part1"
-          fetch arm64-2 "https://tmpfiles.org/dl/wxAkk2K3yK4k/aurora-0.3.6-arm64-mac.zip.part2"
-          fetch x64-0 "https://tmpfiles.org/dl/wQAOk4KgyuqR/aurora-0.3.6-mac.zip.part0"
-          fetch x64-1 "https://tmpfiles.org/dl/wVA6koKhtlfe/aurora-0.3.6-mac.zip.part1"
-          fetch x64-2 "https://tmpfiles.org/dl/wPAJkjKitbdu/aurora-0.3.6-mac.zip.part2"
+          fetch() {
+            page_url="$2"
+            direct=$(curl -fsSL --retry 5 --retry-delay 3 -m 60 "$page_url" | grep -oE 'https://tmpfiles\.org/dl/[^"]+' | head -n 1)
+            test -n "$direct"
+            curl -fsSL --retry 5 --retry-delay 3 -m 300 -o "parts/$1" "$direct"
+          }
+          fetch arm64-0 "https://tmpfiles.org/wuArk1Keyfu5/aurora-0.3.6-arm64-mac.zip.part0"
+          fetch arm64-1 "https://tmpfiles.org/wpALkPKxyNri/aurora-0.3.6-arm64-mac.zip.part1"
+          fetch arm64-2 "https://tmpfiles.org/wxAkk2K3yK4k/aurora-0.3.6-arm64-mac.zip.part2"
+          fetch x64-0 "https://tmpfiles.org/wQAOk4KgyuqR/aurora-0.3.6-mac.zip.part0"
+          fetch x64-1 "https://tmpfiles.org/wVA6koKhtlfe/aurora-0.3.6-mac.zip.part1"
+          fetch x64-2 "https://tmpfiles.org/wPAJkjKitbdu/aurora-0.3.6-mac.zip.part2"
+          ls -l parts
           cat > expected.txt <<'PARTS_EOF'
           e93bd6d4e698d50cf7997962c6bf83047ae8db08064021c32d6b070fa4ad34f9  parts/arm64-0
           563561342d20049445ac13f112e1456cf3d6b16521578a3c6157e6cf6b261b0e  parts/arm64-1
