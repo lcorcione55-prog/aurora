@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Aurora desktop browser updates and macOS downloads." />
+    <title>Aurora — updates</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --ink: #e8ebf7;
+        --muted: #98a1bd;
+        --line: #232840;
+        --panel: #10131f;
+        --accent: #5eead4;
+        --accent-2: #7f9cff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(72rem 42rem at 72% -12%, #16303b 0%, #0a1020 45%, #070810 70%) #070810;
+        color: var(--ink);
+        font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main { max-width: 52rem; margin: 0 auto; padding: 3.4rem 1.5rem 4.5rem; }
+      header { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+      .brand { display: flex; align-items: center; gap: .7rem; }
+      .brand img { width: 38px; height: 38px; border-radius: 11px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+      h1 { font-size: 1.65rem; letter-spacing: -0.03em; margin: 0; }
+      .chip {
+        font-size: .76rem; color: #c7fff6; border: 1px solid rgba(94, 234, 212, .3);
+        background: rgba(94, 234, 212, .1); padding: .14rem .62rem; border-radius: 999px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600;
+      }
+      .tagline { color: #c2cbe4; margin: 1rem 0 .55rem; font-size: 1.08rem; }
+      .lead { color: var(--muted); font-size: .9rem; margin: 0 0 2.2rem; }
+      h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .13em; color: #7f90b0; margin: 2.4rem 0 .9rem; }
+      .panel {
+        background: linear-gradient(180deg, rgba(21, 28, 48, .92), rgba(14, 19, 33, .92));
+        border: 1px solid var(--line); border-radius: .9rem;
+      }
+      .download-card { padding: 1.25rem; display: grid; gap: 1.3rem; grid-template-columns: minmax(0, 1.05fr) minmax(16rem, .95fr); align-items: start; }
+      .kicker { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+      .download-card h3 { margin: .2rem 0 .15rem; font-size: 1.22rem; letter-spacing: -0.02em; }
+      .download-card .sub { color: var(--muted); font-size: .84rem; margin: 0 0 .9rem; }
+      .download-buttons { display: flex; flex-direction: column; gap: .55rem; margin-bottom: .8rem; }
+      .download {
+        display: flex; align-items: center; justify-content: center; gap: .45rem;
+        width: 100%; background: linear-gradient(135deg, #5eead4, #7dd3fc); color: #04131b;
+        text-decoration: none; font-weight: 800; font-size: .93rem; padding: .68rem 1rem;
+        border: 1px solid transparent; border-radius: .62rem; box-shadow: 0 10px 26px rgba(94, 234, 212, .14);
+      }
+      .download.alt { background: rgba(255, 255, 255, .055); color: #eaf2ff; border-color: rgba(255, 255, 255, .12); box-shadow: none; }
+      .download:hover { filter: brightness(1.06); }
+      .download.alt:hover { background: rgba(255, 255, 255, .09); }
+      .download small { font-weight: 600; opacity: .75; }
+      .hash {
+        color: #7f90b0; font-size: .68rem; margin: .4rem 0 0; line-height: 1.5; overflow-wrap: anywhere;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .hash strong { color: #aab9d4; font-weight: 600; }
+      .steps { margin: 0; padding-left: 1.15rem; color: #b5c0dc; font-size: .86rem; }
+      .steps li { margin: .55rem 0; }
+      .steps li::marker { color: var(--accent); }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em;
+        background: #161b2b; border: 1px solid var(--line); border-radius: .35rem; padding: .05rem .35rem;
+        white-space: nowrap; color: #d9e3fb;
+      }
+      .notice { color: var(--muted); font-size: .8rem; margin: .85rem 0 0; line-height: 1.55; }
+      .fix-card { padding: 1.25rem; }
+      .fix-card h3 { margin: .2rem 0 .15rem; font-size: 1.22rem; letter-spacing: -0.02em; }
+      .fix-card .sub { color: var(--muted); font-size: .84rem; margin: 0 0 .5rem; }
+      .command-row { display: flex; gap: .5rem; align-items: stretch; margin: .55rem 0 .85rem; flex-wrap: wrap; }
+      .command {
+        flex: 1 1 18rem; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere;
+        font-size: .8rem; padding: .55rem .65rem; line-height: 1.5; color: #d9e3fb;
+        background: #161b2b; border: 1px solid var(--line); border-radius: .45rem;
+      }
+      .copy {
+        flex: 0 0 auto; cursor: pointer; font: inherit; font-size: .78rem; font-weight: 700;
+        color: #04131b; background: var(--accent); border: 1px solid transparent; border-radius: .45rem;
+        padding: .45rem .8rem;
+      }
+      .copy:hover { filter: brightness(1.06); }
+      .fix-card .steps { margin-top: .25rem; }
+      .notes { padding: 1.2rem 1.3rem; }
+      .notes ul { margin: .35rem 0 0; padding-left: 1.1rem; }
+      .notes li { color: #dde5f7; margin: .55rem 0; }
+      .notes li::marker { color: var(--accent); }
+      .notes .previous { color: var(--muted); font-size: .86rem; margin: 1rem 0 0; padding-top: .9rem; border-top: 1px solid rgba(255, 255, 255, .07); }
+      .facts { color: #aab5d0; font-size: .88rem; padding: 1rem 1.25rem 1rem 2.1rem; margin: 0; }
+      .facts li { margin: .55rem 0; }
+      .facts li::marker { color: var(--accent-2); }
+      footer { margin-top: 2.6rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+      footer a { color: #99f6e4; text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+      @media (max-width: 760px) {
+        main { padding-top: 2.2rem; }
+        .download-card { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <img src="icon.svg" alt="" width="38" height="38" />
+          <h1>Aurora</h1>
+        </div>
+        <span class="chip" id="version">version 0.3.5</span>
+      </header>
+      <p class="tagline">
+        A desktop web browser with real tabs, a network shield, built-in Cloudflare WARP VPN, and automatic updates. Now available on macOS.
+      </p>
+      <p class="lead" id="released">Version 0.3.5 · Dec 21, 2026.</p>
+
+      <h2>Download</h2>
+      <section class="panel download-card" aria-label="Download Aurora for macOS">
+        <div>
+          <div class="kicker">macOS build</div>
+          <h3>macOS 13 or later</h3>
+          <p class="sub">Choose the build for your Mac. Both include the full browser.</p>
+          <div class="download-buttons">
+            <a class="download" id="download-arm64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.5/Aurora-0.3.5-arm64-mac.zip" download>
+              <span id="download-arm64-label">Download for Apple Silicon</span>
+              <small id="download-arm64-size">(124 MB)</small>
+            </a>
+            <a class="download alt" id="download-x64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.5/Aurora-0.3.5-mac.zip" download>
+              <span id="download-x64-label">Download for Intel</span>
+              <small id="download-x64-size">(130 MB)</small>
+            </a>
+          </div>
+          <p class="hash"><strong>Apple Silicon SHA-256</strong> <span id="hash-arm64">ff4c06525d5eeaf51156acafe2b92c59ffb5475656be44cf2baf6503fbd77e49</span></p>
+          <p class="hash"><strong>Intel SHA-256</strong> <span id="hash-x64">163ef20b1fa426dc4c4114c462acb355b6c1f75e548588f3fbe31d25d156c236</span></p>
+        </div>
+        <div>
+          <ol class="steps">
+            <li>Download the zip for your Mac and unzip it.</li>
+            <li>Move <code>Aurora.app</code> to your Applications folder.</li>
+            <li>Open <code>Aurora.app</code>. If macOS blocks it, use the Terminal fix below.</li>
+            <li>Open the Shield panel and find <strong>Updates</strong>. Version 0.3.5 and later install new updates when you quit.</li>
+          </ol>
+          <p class="notice">Aurora is ad-hoc signed, not notarized by Apple. A browser download can trigger a macOS malware warning. Use the Terminal install below to avoid it, or clear the download flag after you unzip.</p>
+        </div>
+      </section>
+
+      <h2>Blocked by macOS?</h2>
+      <section class="panel fix-card" aria-label="Install Aurora without the macOS warning">
+        <div class="kicker">Terminal install</div>
+        <h3>Install Aurora without the macOS warning</h3>
+        <p class="sub">A browser download carries a macOS flag that blocks apps Apple has not notarized. This command installs Aurora without that flag, so it opens normally.</p>
+        <div class="command-row">
+          <code class="command" id="install-command">curl -fsSL https://lcorcione55-prog.github.io/aurora/install-mac.sh | bash</code>
+          <button class="copy" type="button" data-copy="install-command">Copy</button>
+        </div>
+        <ol class="steps">
+          <li>Open <strong>Terminal</strong> from Applications → Utilities.</li>
+          <li>Paste the command and press Return.</li>
+          <li>Wait for Aurora to download and open. No password is needed.</li>
+        </ol>
+        <p class="notice">The command picks the right build for your Mac, checks its SHA-256 hash, installs <code>Aurora.app</code>, removes the macOS download flag, and opens the app. It uses the same zip files listed above.</p>
+        <p class="notice">Already unzipped Aurora and moved it to Applications? Run this to clear the block:</p>
+        <div class="command-row">
+          <code class="command" id="unblock-command">xattr -dr com.apple.quarantine /Applications/Aurora.app &amp;&amp; open /Applications/Aurora.app</code>
+          <button class="copy" type="button" data-copy="unblock-command">Copy</button>
+        </div>
+      </section>
+
+      <h2>What's new in 0.3.5</h2>
+      <section class="panel notes" aria-live="polite">
+        <ul id="notes-list">
+          <li>Automatic updates now finish. Before, the download reached 100% but never became ready. Aurora now unpacks the update, replaces the old app, and opens the new version.</li>
+          <li>Aurora replaces the app from inside the running app. If it cannot, Aurora keeps the old version and shows an error.</li>
+          <li>Google sign-in windows now use the Electron identity in page scripts and in network requests, so Google sees one consistent browser.</li>
+          <li>Web tabs keep the Chrome identity on normal sites and use the Electron identity on Google sign-in pages.</li>
+          <li>Aurora checks the file size, SHA-256 hash, version, and macOS signature before it installs an update.</li>
+          <li>If the update does not start by itself on version 0.3.4 or older, install 0.3.5 once by hand. Later updates install automatically.</li>
+        </ul>
+        <p class="previous" id="previous-notes">Version 0.3.4 added the new Home page. Version 0.3.3 fixed Google sign-in windows and a macOS crash when a sign-in window closed. Version 0.3.2 added automatic updates. Version 0.3.1 fixed the macOS app signature. Version 0.3.0 added macOS builds. Version 0.2.0 added automatic VPN recovery and a downloads panel. Version 0.1.0 added the network shield, built-in Cloudflare WARP VPN, custom proxy, and Google sign-in.</p>
+      </section>
+
+      <h2>Good to know</h2>
+      <ul class="panel facts">
+        <li>Pick the Apple Silicon build for M-series Macs, or the Intel build for older Macs. Aurora requires macOS 13 or later.</li>
+        <li>Aurora runs on Electron, so web tabs use Chromium and most sites load the way they do in Chrome.</li>
+        <li>The network shield stops known ad and tracker requests before pages load.</li>
+        <li>The built-in VPN uses Cloudflare's free WARP network through the open-source usque client. No account is needed.</li>
+        <li>Aurora is ad-hoc signed, not notarized by Apple. A browser download can trigger a macOS malware warning. The Terminal install above avoids it.</li>
+        <li>Version 0.3.5 and newer update themselves. If the automatic update does not start on version 0.3.4 or older, install 0.3.5 once by hand. After that, updates install automatically.</li>
+        <li>Updates use your current connection, so Aurora VPN and proxy settings apply to update downloads.</li>
+        <li>This page is the release feed. New versions and their notes appear here.</li>
+      </ul>
+
+      <footer>
+        Each release is listed in <a href="latest.json">latest.json</a>, with file sizes and SHA-256 hashes.
+      </footer>
+    </main>
+
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const readSize = (bytes) => (bytes >= 1024 * 1024 * 1024
+        ? (bytes / (1024 * 1024 * 1024)).toFixed(1) + ' GB'
+        : Math.round(bytes / (1024 * 1024)) + ' MB');
+
+      function setDownload(id, chip, info, version) {
+        const link = byId('download-' + id);
+        if (!link || !info) return;
+        link.href = info.url || ('https://github.com/lcorcione55-prog/aurora/releases/latest/download/' + info.file);
+        link.setAttribute('download', info.file || '');
+        byId('download-' + id + '-label').textContent = 'Download for ' + chip;
+        byId('download-' + id + '-size').textContent = info.size ? '(' + readSize(info.size) + ')' : '';
+        byId('hash-' + id).textContent = info.sha256 || '';
+      }
+
+      let shownKey = '';
+      function render(release) {
+        const lines = Array.isArray(release.notes)
+          ? release.notes
+          : String(release.notes || '').split('\n').map((line) => line.trim()).filter(Boolean);
+        const downloads = release.downloads || {};
+        const key = JSON.stringify([release.version, release.publishedAt, lines, downloads['macos-arm64'], downloads['macos-x64']]);
+        if (key === shownKey) return;
+        shownKey = key;
+
+        if (release.version) byId('version').textContent = 'version ' + release.version;
+        const when = release.publishedAt ? new Date(release.publishedAt) : null;
+        byId('released').textContent = 'Version ' + release.version +
+          (when && !Number.isNaN(when.getTime())
+            ? ' · ' + when.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
+            : '') + '.';
+
+        setDownload('arm64', 'Apple Silicon', downloads['macos-arm64'], release.version);
+        setDownload('x64', 'Intel', downloads['macos-x64'], release.version);
+
+        const list = byId('notes-list');
+        if (lines.length) {
+          list.replaceChildren();
+          for (const line of lines) {
+            const item = document.createElement('li');
+            item.textContent = line;
+            list.append(item);
+          }
+          const heading = list.closest('section')?.previousElementSibling;
+          if (heading && release.version) heading.textContent = "What's new in " + release.version;
+        }
+        const previous = byId('previous-notes');
+        if (previous && release.previous) previous.textContent = release.previous;
+      }
+
+      async function load() {
+        try {
+          const response = await fetch('latest.json', { cache: 'no-store' });
+          if (!response.ok) return;
+          render(await response.json());
+        } catch {
+          // The static copy on the page remains readable.
+        }
+      }
+      load();
+      setInterval(load, 60000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+      window.addEventListener('focus', load);
+
+      document.querySelectorAll('button.copy[data-copy]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const node = byId(button.dataset.copy);
+          const text = node ? node.textContent.trim() : '';
+          try {
+            await navigator.clipboard.writeText(text);
+            button.textContent = 'Copied';
+          } catch {
+            if (node) {
+              const range = document.createRange();
+              range.selectNodeContents(node);
+              const selection = window.getSelection();
+              selection.removeAllRanges();
+              selection.addRange(range);
+            }
+            button.textContent = 'Selected';
+          }
+          setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+        });
+      });
+    </script>
+  </body>
+</html>
