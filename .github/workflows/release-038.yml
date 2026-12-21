@@ -1,0 +1,97 @@
+name: Release 0.3.8
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Attach release zips
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          fetch_part() {
+            name="$1"; page="$2"
+            direct=$(curl -fsSL --retry 5 --retry-delay 3 -m 60 "https://tmpfiles.org/$page" | grep -oE 'https://tmpfiles\.org/dl/[^"]+' | head -n 1)
+            test -n "$direct"
+            curl -fsSL --retry 5 --retry-delay 3 -m 180 -o "work/$name" "$direct"
+          }
+          fetch_part a0 "w6AHkIMZtZGX/aurora-0.3.8-arm64-mac.zip.part0"
+          fetch_part a1 "wzAMkWMmXAHf/aurora-0.3.8-arm64-mac.zip.part1"
+          fetch_part a2 "wuAVkhMfXbuh/aurora-0.3.8-arm64-mac.zip.part2"
+          fetch_part b0 "w2A9kIMebwel/aurora-0.3.8-mac.zip.part0"
+          fetch_part b1 "wgAokMMxb5YZ/aurora-0.3.8-mac.zip.part1"
+          fetch_part b2 "wRA4kaM4bJEX/aurora-0.3.8-mac.zip.part2"
+          cat > expected.txt <<'PART_EOF'
+          4708860185e11b0b58fbe45250c8af28e4ef4b770289e78a08795fbfb786001a  work/a0
+          21d069da8205df0f5c70cfe47ad2a60bebe60a49a0611022a39f54dae7d4589b  work/a1
+          67b526fe27ecadf19e39dd24cc3f8d4b190e4dc5b9d3f24943ef5d939d5523ad  work/a2
+          03dcba40626d22ea06ce2ae89992b2b804d420b481c7be350f6515318a98fca5  work/b0
+          35bd210fc86832322ee8106f3617be3b3eae779585b3ff39afc59702c64d8d82  work/b1
+          48d673bd9db9815a5b42f67f957f892b7306c7832d8aca17974d4a39c656af71  work/b2
+          PART_EOF
+          sha256sum -c expected.txt
+          cat work/a0 work/a1 work/a2 > Aurora-0.3.8-arm64-mac.zip
+          cat work/b0 work/b1 work/b2 > Aurora-0.3.8-mac.zip
+          cat > final.txt <<'FINAL_EOF'
+          b7117a07e2a4a24ae8f21630b4be6273953ce274899ac21249c4410aea4d5cdf  Aurora-0.3.8-arm64-mac.zip
+          95e330ade30c16b4c712222f10ff7b8c9ebddb308b3715575109cc4ff2938469  Aurora-0.3.8-mac.zip
+          FINAL_EOF
+          sha256sum -c final.txt
+          test "$(stat -c %s Aurora-0.3.8-arm64-mac.zip)" = 129860964
+          test "$(stat -c %s Aurora-0.3.8-mac.zip)" = 135951645
+          REL_ID=$(gh api "repos/$REPO/releases?per_page=30" --jq '.[] | select(.tag_name == "v0.3.8") | .id' | head -n 1)
+          test -n "$REL_ID"
+          upload() {
+            file="$1"; type="$2"
+            curl -fsS --retry 5 --retry-delay 3 -m 300 -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "Content-Type: $type" \
+              --data-binary "@$file" "https://uploads.github.com/repos/$REPO/releases/$REL_ID/assets?name=$file" \
+              | jq -r '.name + " " + (.size | tostring)'
+          }
+          upload Aurora-0.3.8-arm64-mac.zip application/zip
+          upload Aurora-0.3.8-mac.zip application/zip
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Commit site files and attach manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/site
+          direct=$(curl -fsSL --retry 5 --retry-delay 3 -m 60 "https://tmpfiles.org/w8ANk9M0jpfY/site-files.tar.gz" | grep -oE 'https://tmpfiles\.org/dl/[^"]+' | head -n 1)
+          test -n "$direct"
+          curl -fsSL --retry 5 --retry-delay 3 -m 120 -o /tmp/site-files.tar.gz "$direct"
+          echo "d212836a15832825aba4285208c9f99fdb68c697af6f6bbe29d3268353e73c1b  /tmp/site-files.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/site-files.tar.gz -C /tmp/site
+          cat > /tmp/expected.txt <<'SITE_EOF'
+          aaf3d0b447647c576c5945adfd239ab91fcc4bbe5df753465d540eb547cf8490  /tmp/site/index.html
+          66b4c67d057f4b566b1bd20d1d4b802dba8696cce7580d3300bc026f8e82e86c  /tmp/site/install-mac.sh
+          397e5e6ec81efa46edb648f641bc50b098183a5175a07f171217c9af19afc99a  /tmp/site/latest.json
+          SITE_EOF
+          sha256sum -c /tmp/expected.txt
+          cp /tmp/site/index.html index.html
+          cp /tmp/site/install-mac.sh install-mac.sh
+          cp /tmp/site/latest.json latest.json
+          ls -l index.html install-mac.sh latest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html install-mac.sh latest.json
+          if git diff --cached --quiet; then
+            echo "site files already current"
+          else
+            git commit -m "Publish site files for Aurora 0.3.8"
+            git push origin HEAD:main
+          fi
+          REL_ID=$(gh api "repos/$REPO/releases?per_page=30" --jq '.[] | select(.tag_name == "v0.3.8") | .id' | head -n 1)
+          test -n "$REL_ID"
+          curl -fsS --retry 5 --retry-delay 3 -m 120 -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" \
+            --data-binary @latest.json "https://uploads.github.com/repos/$REPO/releases/$REL_ID/assets?name=latest.json" \
+            | jq -r '.name + " " + (.size | tostring)'
