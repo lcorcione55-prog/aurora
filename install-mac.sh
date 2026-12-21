@@ -2,7 +2,7 @@
 # Install Aurora on macOS without the browser download flag.
 set -euo pipefail
 
-DOWNLOAD_BASE_URL="${AURORA_DOWNLOAD_URL:-https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.6}"
+DOWNLOAD_BASE_URL="${AURORA_DOWNLOAD_URL:-https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.7}"
 
 if [ "$(uname -s)" != "Darwin" ]; then
   echo "This installer is for macOS only." >&2
@@ -11,12 +11,12 @@ fi
 
 if [ "$(sysctl -n hw.optional.arm64 2>/dev/null || true)" = "1" ]; then
   CHIP="Apple Silicon"
-  ZIP_NAME="Aurora-0.3.6-arm64-mac.zip"
-  ZIP_SHA256="cbccce9fa19f4b8be7916133d4431e3d86a4fb8d6fbede583e1e5fd4610723c0"
+  ZIP_NAME="Aurora-0.3.7-arm64-mac.zip"
+  ZIP_SHA256="f690f63702bfd054bd41241443492b44ca1c28cf08ccea3af7e204d1899d167d"
 elif [ "$(uname -m)" = "x86_64" ]; then
   CHIP="Intel"
-  ZIP_NAME="Aurora-0.3.6-mac.zip"
-  ZIP_SHA256="ec99d314019ef046a4aa9f5783fe996b43408e57cbd2a5466b5c56d80cedb4ef"
+  ZIP_NAME="Aurora-0.3.7-mac.zip"
+  ZIP_SHA256="ba027773f62b3e8988c8d4fa9efb8d54e38aed83c64a06ce98a0c93e44c7e3ca"
 else
   echo "Unsupported Mac type: $(uname -m)" >&2
   exit 1
