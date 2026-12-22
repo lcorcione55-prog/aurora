@@ -1,30 +1,28 @@
 {
   "name": "Aurora",
-  "version": "0.3.9",
-  "publishedAt": "2026-12-22T13:43:00.000Z",
+  "version": "0.3.10",
+  "publishedAt": "2026-12-22T14:36:34.000Z",
   "notes": [
-    "Aurora opens faster. The window now shows without waiting for the network route setup to finish, so the first screen is ready sooner.",
-    "The first screen loads less code. The desktop browser and the website now load only their own code, and the Guide, Playground, and Examples pages load the first time you open them. In a Linux test, the window was ready about 28 ms sooner (194 ms instead of 222 ms after launch).",
-    "Aurora VPN connects sooner. The app checks for the local VPN helper's port every 50 ms instead of every 200 ms.",
-    "The shield now checks each web request against a faster lookup table. Its ad and tracker host check is about 3.8 times faster per request.",
+    "Google is now the default search engine. Words you type in the address bar or on the Home page that are not a web address now go to Google Search instead of DuckDuckGo.",
+    "The address bar hint now reads \"Search with Google or type a web address\". The DuckDuckGo shortcut on the Home page stays for quick access. Google already has its own shortcut.",
     "Aurora still runs on Electron 45.8.0. It checks the file size, SHA-256 hash, version, and macOS signature before it installs an update.",
-    "Version 0.3.5 and later install updates automatically when you quit. If the update does not start by itself on version 0.3.4 or older, install 0.3.9 once by hand."
+    "Version 0.3.5 and later install updates automatically when you quit. If the update does not start by itself on version 0.3.4 or older, install 0.3.10 once by hand."
   ],
-  "previous": "Version 0.3.8 fixed mouse capture in browser games and recovery after a VPN drop. Version 0.3.7 fixed a crash when Google sign-in opened from a link that redirects. Version 0.3.6 moved to Electron 45.8.0 and added all macOS privacy usage keys. Version 0.3.5 finished automatic updates and made Google sign-in use one browser identity. Version 0.3.4 added the new Home page. Version 0.3.3 fixed Google sign-in windows and a macOS crash when a sign-in window closed. Version 0.3.2 added automatic updates. Version 0.3.1 fixed the macOS app signature. Version 0.3.0 added macOS builds. Version 0.2.0 added automatic VPN recovery and a downloads panel. Version 0.1.0 added the network shield, built-in Cloudflare WARP VPN, custom proxy, and Google sign-in.",
+  "previous": "Version 0.3.9 made Aurora open faster and browse faster: the window shows without waiting for the network route setup, the first screen loads less code, and the shield check is faster. Version 0.3.8 fixed mouse capture in browser games and recovery after a VPN drop. Version 0.3.7 fixed a crash when Google sign-in opened from a link that redirects. Version 0.3.6 moved to Electron 45.8.0 and added all macOS privacy usage keys. Version 0.3.5 finished automatic updates and made Google sign-in use one browser identity. Version 0.3.4 added the new Home page. Version 0.3.3 fixed Google sign-in windows and a macOS crash when a sign-in window closed. Version 0.3.2 added automatic updates. Version 0.3.1 fixed the macOS app signature. Version 0.3.0 added macOS builds. Version 0.2.0 added automatic VPN recovery and a downloads panel. Version 0.1.0 added the network shield, built-in Cloudflare WARP VPN, custom proxy, and Google sign-in.",
   "downloads": {
     "macos-arm64": {
       "label": "macOS · Apple Silicon",
-      "file": "Aurora-0.3.9-arm64-mac.zip",
-      "size": 129873385,
-      "sha256": "5953b1f03a3546cb10a39404574a0b0619aa6a34cdd3efede4317690b1e4392f",
-      "url": "https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.9/Aurora-0.3.9-arm64-mac.zip"
+      "file": "Aurora-0.3.10-arm64-mac.zip",
+      "size": 129873389,
+      "sha256": "34fbf8991e088a0e631d1de9e5fc22ec1638cb1e08f53af34bef7a0b72df7394",
+      "url": "https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.10/Aurora-0.3.10-arm64-mac.zip"
     },
     "macos-x64": {
       "label": "macOS · Intel",
-      "file": "Aurora-0.3.9-mac.zip",
-      "size": 135964059,
-      "sha256": "1d5d8e7115cc69ecd24e35e8ca001f042cb25385c8c6a5b1240e7a2c9b165a16",
-      "url": "https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.9/Aurora-0.3.9-mac.zip"
+      "file": "Aurora-0.3.10-mac.zip",
+      "size": 135964063,
+      "sha256": "6adfd6e55a3ebb57e8244ae35068712176ddec591139f4ac1dc0639f0dd03158",
+      "url": "https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.10/Aurora-0.3.10-mac.zip"
     }
   }
 }

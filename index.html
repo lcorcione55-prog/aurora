@@ -111,12 +111,12 @@
           <img src="icon.svg" alt="" width="38" height="38" />
           <h1>Aurora</h1>
         </div>
-        <span class="chip" id="version">version 0.3.9</span>
+        <span class="chip" id="version">version 0.3.10</span>
       </header>
       <p class="tagline">
         A desktop web browser with real tabs, a network shield, built-in Cloudflare WARP VPN, and automatic updates. Now available on macOS.
       </p>
-      <p class="lead" id="released">Version 0.3.9 · Dec 22, 2026.</p>
+      <p class="lead" id="released">Version 0.3.10 · Dec 22, 2026.</p>
 
       <h2>Download</h2>
       <section class="panel download-card" aria-label="Download Aurora for macOS">
@@ -125,17 +125,17 @@
           <h3>macOS 13 or later</h3>
           <p class="sub">Choose the build for your Mac. Both include the full browser.</p>
           <div class="download-buttons">
-            <a class="download" id="download-arm64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.9/Aurora-0.3.9-arm64-mac.zip" download>
+            <a class="download" id="download-arm64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.10/Aurora-0.3.10-arm64-mac.zip" download>
               <span id="download-arm64-label">Download for Apple Silicon</span>
               <small id="download-arm64-size">(124 MB)</small>
             </a>
-            <a class="download alt" id="download-x64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.9/Aurora-0.3.9-mac.zip" download>
+            <a class="download alt" id="download-x64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.10/Aurora-0.3.10-mac.zip" download>
               <span id="download-x64-label">Download for Intel</span>
               <small id="download-x64-size">(130 MB)</small>
             </a>
           </div>
-          <p class="hash"><strong>Apple Silicon SHA-256</strong> <span id="hash-arm64">5953b1f03a3546cb10a39404574a0b0619aa6a34cdd3efede4317690b1e4392f</span></p>
-          <p class="hash"><strong>Intel SHA-256</strong> <span id="hash-x64">1d5d8e7115cc69ecd24e35e8ca001f042cb25385c8c6a5b1240e7a2c9b165a16</span></p>
+          <p class="hash"><strong>Apple Silicon SHA-256</strong> <span id="hash-arm64">34fbf8991e088a0e631d1de9e5fc22ec1638cb1e08f53af34bef7a0b72df7394</span></p>
+          <p class="hash"><strong>Intel SHA-256</strong> <span id="hash-x64">6adfd6e55a3ebb57e8244ae35068712176ddec591139f4ac1dc0639f0dd03158</span></p>
         </div>
         <div>
           <ol class="steps">
@@ -170,17 +170,15 @@
         </div>
       </section>
 
-      <h2>What's new in 0.3.9</h2>
+      <h2>What's new in 0.3.10</h2>
       <section class="panel notes" aria-live="polite">
         <ul id="notes-list">
-          <li>Aurora opens faster. The window now shows without waiting for the network route setup to finish, so the first screen is ready sooner.</li>
-          <li>The first screen loads less code. The desktop browser and the website now load only their own code, and the Guide, Playground, and Examples pages load the first time you open them. In a Linux test, the window was ready about 28 ms sooner (194 ms instead of 222 ms after launch).</li>
-          <li>Aurora VPN connects sooner. The app checks for the local VPN helper's port every 50 ms instead of every 200 ms.</li>
-          <li>The shield now checks each web request against a faster lookup table. Its ad and tracker host check is about 3.8 times faster per request.</li>
+          <li>Google is now the default search engine. Words you type in the address bar or on the Home page that are not a web address now go to Google Search instead of DuckDuckGo.</li>
+          <li>The address bar hint now reads &quot;Search with Google or type a web address&quot;. The DuckDuckGo shortcut on the Home page stays for quick access. Google already has its own shortcut.</li>
           <li>Aurora still runs on Electron 45.8.0. It checks the file size, SHA-256 hash, version, and macOS signature before it installs an update.</li>
-          <li>Version 0.3.5 and later install updates automatically when you quit. If the update does not start by itself on version 0.3.4 or older, install 0.3.9 once by hand.</li>
+          <li>Version 0.3.5 and later install updates automatically when you quit. If the update does not start by itself on version 0.3.4 or older, install 0.3.10 once by hand.</li>
         </ul>
-        <p class="previous" id="previous-notes">Version 0.3.8 fixed mouse capture in browser games and recovery after a VPN drop. Version 0.3.7 fixed a crash when Google sign-in opened from a link that redirects. Version 0.3.6 moved to Electron 45.8.0 and added all macOS privacy usage keys. Version 0.3.5 finished automatic updates and made Google sign-in use one browser identity. Version 0.3.4 added the new Home page. Version 0.3.3 fixed Google sign-in windows and a macOS crash when a sign-in window closed. Version 0.3.2 added automatic updates. Version 0.3.1 fixed the macOS app signature. Version 0.3.0 added macOS builds. Version 0.2.0 added automatic VPN recovery and a downloads panel. Version 0.1.0 added the network shield, built-in Cloudflare WARP VPN, custom proxy, and Google sign-in.</p>
+        <p class="previous" id="previous-notes">Version 0.3.9 made Aurora open faster and browse faster: the window shows without waiting for the network route setup, the first screen loads less code, and the shield check is faster. Version 0.3.8 fixed mouse capture in browser games and recovery after a VPN drop. Version 0.3.7 fixed a crash when Google sign-in opened from a link that redirects. Version 0.3.6 moved to Electron 45.8.0 and added all macOS privacy usage keys. Version 0.3.5 finished automatic updates and made Google sign-in use one browser identity. Version 0.3.4 added the new Home page. Version 0.3.3 fixed Google sign-in windows and a macOS crash when a sign-in window closed. Version 0.3.2 added automatic updates. Version 0.3.1 fixed the macOS app signature. Version 0.3.0 added macOS builds. Version 0.2.0 added automatic VPN recovery and a downloads panel. Version 0.1.0 added the network shield, built-in Cloudflare WARP VPN, custom proxy, and Google sign-in.</p>
       </section>
 
       <h2>Good to know</h2>
@@ -190,7 +188,7 @@
         <li>The network shield stops known ad and tracker requests before pages load.</li>
         <li>The built-in VPN uses Cloudflare's free WARP network through the open-source usque client. No account is needed.</li>
         <li>Aurora is ad-hoc signed, not notarized by Apple. A browser download can trigger a macOS malware warning. The Terminal install above avoids it.</li>
-        <li>Version 0.3.5 and newer update themselves. If the automatic update does not start on version 0.3.4 or older, install 0.3.9 once by hand. After that, updates install automatically.</li>
+        <li>Version 0.3.5 and newer update themselves. If the automatic update does not start on version 0.3.4 or older, install 0.3.10 once by hand. After that, updates install automatically.</li>
         <li>Updates use your current connection, so Aurora VPN and proxy settings apply to update downloads.</li>
         <li>This page is the release feed. New versions and their notes appear here.</li>
       </ul>
