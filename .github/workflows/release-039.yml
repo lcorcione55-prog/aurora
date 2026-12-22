@@ -1,0 +1,73 @@
+name: Release 0.3.9
+
+on:
+  push:
+    paths:
+      - '.github/workflows/release-039.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download build files
+        run: |
+          set -euo pipefail
+          mkdir -p stage
+          fetch() {
+            local page="$1" out="$2"
+            curl -fsSL --retry 3 --retry-delay 2 "$page" -o stage/page.html
+            local url
+            url=$(grep -o 'https://tmpfiles.org/dl/[^"]*' stage/page.html | head -n 1)
+            test -n "$url"
+            curl -fsSL --retry 3 --retry-delay 2 "$url" -o "stage/$out"
+          }
+          fetch "https://tmpfiles.org/w2ACkA4Oz4i0/arm64.part0" part0
+          fetch "https://tmpfiles.org/wfASkY4yiVVA/arm64.part1" part1
+          cat stage/part0 stage/part1 > stage/Aurora-0.3.9-arm64-mac.zip
+          fetch "https://tmpfiles.org/wQA1kL4DiJXO/intel.part0" part0
+          fetch "https://tmpfiles.org/w8AfkH4niQIK/intel.part1" part1
+          fetch "https://tmpfiles.org/wEAekw42iWOE/intel.part2" part2
+          cat stage/part0 stage/part1 stage/part2 > stage/Aurora-0.3.9-mac.zip
+          fetch "https://tmpfiles.org/wCAck64tO0KA/site.zip" site.zip
+          rm -f stage/part0 stage/part1 stage/part2 stage/page.html
+          echo "5953b1f03a3546cb10a39404574a0b0619aa6a34cdd3efede4317690b1e4392f  stage/Aurora-0.3.9-arm64-mac.zip" | sha256sum -c -
+          echo "1d5d8e7115cc69ecd24e35e8ca001f042cb25385c8c6a5b1240e7a2c9b165a16  stage/Aurora-0.3.9-mac.zip" | sha256sum -c -
+          echo "5e61819fafc6971cd8e5f1a9c975b77cb78b85d3cd033b050d37bee03b8843b7  stage/site.zip" | sha256sum -c -
+          mkdir -p stage/site
+          unzip -q stage/site.zip -d stage/site
+          echo "605c1b61fa9e84578910ea456e5fab6c80807fcd43c7c046b4035f02c46af5c2  stage/site/index.html" | sha256sum -c -
+          echo "e0c0a696ca4fbdb9cffe287f8d831b398609cfc6331c355d20e92e7fddca2870  stage/site/install-mac.sh" | sha256sum -c -
+          echo "eebc8a2920c2d3d51f7174c5a6f8b6792cf5be067c20239af1929cc7cc9bc9fe  stage/site/latest.json" | sha256sum -c -
+
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO="${GITHUB_REPOSITORY}"
+          REL_ID=$(gh api "repos/$REPO/releases?per_page=30" --jq '.[] | select(.tag_name == "v0.3.9") | .id' | head -n 1)
+          test -n "$REL_ID"
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/zip" --data-binary @stage/Aurora-0.3.9-arm64-mac.zip "https://uploads.github.com/repos/$REPO/releases/$REL_ID/assets?name=Aurora-0.3.9-arm64-mac.zip" > /dev/null
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/zip" --data-binary @stage/Aurora-0.3.9-mac.zip "https://uploads.github.com/repos/$REPO/releases/$REL_ID/assets?name=Aurora-0.3.9-mac.zip" > /dev/null
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/json" --data-binary @stage/site/latest.json "https://uploads.github.com/repos/$REPO/releases/$REL_ID/assets?name=latest.json" > /dev/null
+
+      - name: Publish site files
+        run: |
+          set -euo pipefail
+          cp stage/site/index.html index.html
+          cp stage/site/install-mac.sh install-mac.sh
+          cp stage/site/latest.json latest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html install-mac.sh latest.json
+          git diff --cached --quiet || git commit -m "Update Aurora site to 0.3.9"
+          git push origin HEAD:main
