@@ -13,19 +13,19 @@ jobs:
       - name: Download and check build files
         run: |
           set -euo pipefail
-          mkdir -p /tmp/dl site
+          mkdir -p /tmp/dl
           cd /tmp/dl
           curl -fsSL -o a0 'https://tmpfiles.org/dl/1797950659.de4b021011bc919e/wkAdk7PMpYqE/arm64.part0'
           curl -fsSL -o a1 'https://tmpfiles.org/dl/1797950665.5879ba0124d519bf/w6AWkxqCwSgn/arm64.part1'
           curl -fsSL -o x0 'https://tmpfiles.org/dl/1797950671.a6b8bda95535aaf4/wCApkjq2wsWE/x64.part0'
           curl -fsSL -o x1 'https://tmpfiles.org/dl/1797950676.2b40e4d69c1b0a8c/wYAbkxqIwevS/x64.part1'
           curl -fsSL -o x2 'https://tmpfiles.org/dl/1797950677.5f7bf2f35febf36c/wiAzkFq7wk9F/x64.part2'
-          curl -fsSL -o '${GITHUB_WORKSPACE}/site.zip' 'https://tmpfiles.org/dl/1797950649.859c1f107d57b0a6/wJACkmPLpQ9I/site.zip'
+          curl -fsSL -o "$GITHUB_WORKSPACE/site.zip" 'https://tmpfiles.org/dl/1797950649.859c1f107d57b0a6/wJACkmPLpQ9I/site.zip'
           cat a0 a1 > Aurora-0.3.10-arm64-mac.zip
           cat x0 x1 x2 > Aurora-0.3.10-mac.zip
           echo '34fbf8991e088a0e631d1de9e5fc22ec1638cb1e08f53af34bef7a0b72df7394  Aurora-0.3.10-arm64-mac.zip' | sha256sum -c -
           echo '6adfd6e55a3ebb57e8244ae35068712176ddec591139f4ac1dc0639f0dd03158  Aurora-0.3.10-mac.zip' | sha256sum -c -
-          cd '${GITHUB_WORKSPACE}'
+          cd "$GITHUB_WORKSPACE"
           rm -rf updates-site/public/index.html updates-site/public/install-mac.sh updates-site/public/latest.json
           unzip -o site.zip -d updates-site/public
           ls -l /tmp/dl/Aurora-0.3.10-*.zip updates-site/public/index.html updates-site/public/install-mac.sh updates-site/public/latest.json
