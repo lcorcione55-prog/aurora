@@ -1,30 +1,29 @@
 {
   "name": "Aurora",
-  "version": "0.3.11",
-  "publishedAt": "2026-12-22T15:48:26.623Z",
+  "version": "0.3.12",
+  "publishedAt": "2026-12-23T16:30:29.000Z",
   "notes": [
-    "The ad blocker is much stronger now. Aurora uses the full EasyList and EasyPrivacy lists, so it blocks tens of thousands of ad and tracker servers before pages load.",
-    "Aurora also hides ad spaces on pages, so empty ad boxes and banners do not show. It hides sponsored results on Google Search and ad items on YouTube.",
-    "YouTube video ads are removed too. Aurora takes the ad data out of the YouTube player before the video starts, so the video plays without the ad.",
-    "The Ads switch now works on open tabs right away. Turn Ads off in the Shield panel if a site needs its ads to load.",
+    "Websites can now use your camera. When a site asks for the camera, Aurora shows a prompt with the site name. Select Allow to let that site use the camera, or Don't Allow to block it.",
+    "Aurora remembers your answer for a site until you quit. On a Mac, macOS also asks once whether Aurora may use the camera. Aurora can use the camera only after you allow it in that system prompt.",
+    "Sites that ask for the camera and microphone together, such as video call sites, get both when you select Allow. Sites that ask for the microphone alone are still blocked.",
     "Aurora still runs on Electron 45.8.0. It checks the file size, SHA-256 hash, version, and macOS signature before it installs an update.",
-    "Version 0.3.5 and later install updates automatically when you quit. If the update does not start by itself on version 0.3.4 or older, install 0.3.11 once by hand."
+    "Version 0.3.5 and later install updates automatically when you quit. If the update does not start by itself on version 0.3.4 or older, install 0.3.12 once by hand."
   ],
-  "previous": "Version 0.3.10 made Google the default search engine. Version 0.3.9 made Aurora open faster and browse faster: the window shows without waiting for the network route setup, the first screen loads less code, and the shield check is faster. Version 0.3.8 fixed mouse capture in browser games and recovery after a VPN drop. Version 0.3.7 fixed a crash when Google sign-in opened from a link that redirects. Version 0.3.6 moved to Electron 45.8.0 and added all macOS privacy usage keys. Version 0.3.5 finished automatic updates and made Google sign-in use one browser identity. Version 0.3.4 added the new Home page. Version 0.3.3 fixed Google sign-in windows and a macOS crash when a sign-in window closed. Version 0.3.2 added automatic updates. Version 0.3.1 fixed the macOS app signature. Version 0.3.0 added macOS builds. Version 0.2.0 added automatic VPN recovery and a downloads panel. Version 0.1.0 added the network shield, built-in Cloudflare WARP VPN, custom proxy, and Google sign-in.",
+  "previous": "Version 0.3.11 made the ad blocker much stronger: full EasyList and EasyPrivacy lists, hidden ad spaces, and no YouTube video ads. Version 0.3.10 made Google the default search engine. Version 0.3.9 made Aurora open faster and browse faster: the window shows without waiting for the network route setup, the first screen loads less code, and the shield check is faster. Version 0.3.8 fixed mouse capture in browser games and recovery after a VPN drop. Version 0.3.7 fixed a crash when Google sign-in opened from a link that redirects. Version 0.3.6 moved to Electron 45.8.0 and added all macOS privacy usage keys. Version 0.3.5 finished automatic updates and made Google sign-in use one browser identity. Version 0.3.4 added the new Home page. Version 0.3.3 fixed Google sign-in windows and a macOS crash when a sign-in window closed. Version 0.3.2 added automatic updates. Version 0.3.1 fixed the macOS app signature. Version 0.3.0 added macOS builds. Version 0.2.0 added automatic VPN recovery and a downloads panel. Version 0.1.0 added the network shield, built-in Cloudflare WARP VPN, custom proxy, and Google sign-in.",
   "downloads": {
     "macos-arm64": {
       "label": "macOS · Apple Silicon",
-      "file": "Aurora-0.3.11-arm64-mac.zip",
-      "size": 130871139,
-      "sha256": "913301b2656c1b1afb2484c6dfaffff268887b339177432f8e40da5d741c3246",
-      "url": "https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.11/Aurora-0.3.11-arm64-mac.zip"
+      "file": "Aurora-0.3.12-arm64-mac.zip",
+      "size": 130873060,
+      "sha256": "90f9f259e46a8a8d9e41628fd5ac602b95ef42f4d08b5b7747db7a505160a3b0",
+      "url": "https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.12/Aurora-0.3.12-arm64-mac.zip"
     },
     "macos-x64": {
       "label": "macOS · Intel",
-      "file": "Aurora-0.3.11-mac.zip",
-      "size": 136961798,
-      "sha256": "123b6a84a7143433d69bf813ea01537b4994764524917bb2a7114a3e3cb3872a",
-      "url": "https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.11/Aurora-0.3.11-mac.zip"
+      "file": "Aurora-0.3.12-mac.zip",
+      "size": 136963737,
+      "sha256": "f4e92e7ac88dab32bf91ef3f771eaf767e0559b1f81b5c9429f8d11e2090e9f1",
+      "url": "https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.12/Aurora-0.3.12-mac.zip"
     }
   }
 }
