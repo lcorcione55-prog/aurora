@@ -22,9 +22,7 @@ jobs:
           UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
           mkdir -p /tmp/rel
           dl() {
-            page=$(curl -fsSL -A "$UA" "$1")
-            signed=$(printf '%s' "$page" | grep -o 'https://tmpfiles.org/dl/[^"]*' | head -1)
-            curl -fsSL -A "$UA" "$signed" -o "$2"
+            curl -fsSL -A "$UA" "$1" -o "$2"
           }
           dl "https://tmpfiles.org/dl/1798043804.59c4eefe86e685ad/w5Ae4ShlrgJX/arm64.part0" /tmp/rel/arm64.part0
           dl "https://tmpfiles.org/dl/1798043804.81921c5b432f6c5d/wMA44KhCrgHv/arm64.part1" /tmp/rel/arm64.part1
