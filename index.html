@@ -231,12 +231,12 @@
               <p class="brand-sub">Desktop browser for macOS</p>
             </div>
           </div>
-          <span class="chip" id="version">Version 0.3.14</span>
+          <span class="chip" id="version">Version 0.3.15</span>
         </div>
         <p class="tagline">
           A web browser for macOS with real tabs, a network shield that blocks ads and trackers, a built-in Cloudflare WARP VPN, and automatic updates.
         </p>
-        <p class="lead" id="released">Version 0.3.14 · Dec 31, 2026</p>
+        <p class="lead" id="released">Version 0.3.15 · Dec 31, 2026</p>
       </header>
 
       <h2>Download</h2>
@@ -246,17 +246,17 @@
           <h3>macOS 13 or later</h3>
           <p class="sub">Choose the build for your Mac. Both include the full browser.</p>
           <div class="download-buttons">
-            <a class="download" id="download-arm64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.14/Aurora-0.3.14-arm64-mac.zip" download>
+            <a class="download" id="download-arm64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.15/Aurora-0.3.15-arm64-mac.zip" download>
               <span id="download-arm64-label">Download for Apple Silicon</span>
               <small id="download-arm64-size">(126 MB)</small>
             </a>
-            <a class="download alt" id="download-x64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.14/Aurora-0.3.14-mac.zip" download>
+            <a class="download alt" id="download-x64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.15/Aurora-0.3.15-mac.zip" download>
               <span id="download-x64-label">Download for Intel</span>
               <small id="download-x64-size">(131 MB)</small>
             </a>
           </div>
-          <p class="hash"><strong>Apple Silicon SHA-256</strong> <span id="hash-arm64">39f4aa0318fdfd26b8d1f8016ec4b87547ad96dbe59c328f0ac865f81952fac6</span></p>
-          <p class="hash"><strong>Intel SHA-256</strong> <span id="hash-x64">9d4c78b779c89a0abe7b70b4d0ed18e6c2411045125cfac8fe01a3bbc48bf898</span></p>
+          <p class="hash"><strong>Apple Silicon SHA-256</strong> <span id="hash-arm64">eb815b29491172dad395f7b87b4b58c616b2944c639fdc1ca28168029a89ec23</span></p>
+          <p class="hash"><strong>Intel SHA-256</strong> <span id="hash-x64">3e1056741b341fe5c251151c47b81a78a2f3d6420d9871eb3cf4eeaa7ce33aa7</span></p>
         </div>
         <div>
           <ol class="steps">
@@ -291,19 +291,18 @@
         </div>
       </section>
 
-      <h2>What's new in 0.3.14</h2>
+      <h2>What's new in 0.3.15</h2>
       <section class="panel notes" aria-live="polite">
         <ul id="notes-list">
-          <li>Aurora has a cleaner look. The window frame, tabs, address bar, Home page, side panels, and update page now use a dark ink palette, quiet hairline borders, and one aurora-green accent. Teal, blue, and pink gradients, glowing buttons, gradient text, and glass blur cards are gone.</li>
-          <li>The Home page layout changed. The search box, shortcut links, and Aurora pages sit in a left column on a dark scrim. The aurora loop plays on the right as the one bright element, with softer color.</li>
-          <li>Labels and headings use calmer type. Headings are no longer heavy, labels are no longer uppercase with wide letter spacing, and status counts such as blocked requests and the download count are quiet monospaced text.</li>
-          <li>The Shield and Downloads panels have a simpler switch, flatter toggles, and solid accent bars. The shield card no longer pulses.</li>
-          <li>Animations are shorter and calmer. Aurora uses one easing curve, keeps hover feedback to small color changes, and removes floating, pulsing, and rotating motion. Reduce Motion still turns all motion off.</li>
-          <li>The Aurora mark is now a flat glyph in one color. The app icon and update page use the same flat mark.</li>
+          <li>The Home page plays a new aurora animation. The ambient loop, made with HyperFrames, now has three soft aurora streaks that cross the right side from upper right to lower left. They are part of the video, so they add no extra app work.</li>
+          <li>Opening a page from the Home page now plays a short warp. The Home text fades while the aurora light swells, then the new tab opens. Reduce Motion skips the warp.</li>
+          <li>The web page loading screen has a new mark: a small orbit ring with a teal dot that travels around a tilted ellipse while the page loads. It replaces the plain spinner.</li>
+          <li>The orbit ring and streaks follow Orbit's animation style: the shooting stars, the tilted planet ring, and the home-screen warp. They use Aurora's ink palette and single aurora-green accent.</li>
+          <li>The flat Aurora mark, the ink palette, the left-aligned Home page, and the reduced motion rules from 0.3.14 are unchanged.</li>
           <li>Aurora still runs on Electron 45.8.0. It checks the file size, SHA-256 hash, version, and macOS signature before it installs an update.</li>
-          <li>Version 0.3.5 and later install updates automatically when you quit. If the update does not start by itself on version 0.3.4 or older, install 0.3.14 once by hand.</li>
+          <li>Version 0.3.5 and later install updates automatically when you quit. If the update does not start by itself on version 0.3.4 or older, install 0.3.15 once by hand.</li>
         </ul>
-        <p class="previous" id="previous-notes">Version 0.3.13 added a full graphics revamp: a new window look, a HyperFrames-rendered aurora loop on the Home page, a Home button in the toolbar, and smoother animations. Version 0.3.12 added camera access for websites with a per-site prompt. Version 0.3.11 made the ad blocker much stronger: full EasyList and EasyPrivacy lists, hidden ad spaces, and no YouTube video ads. Version 0.3.10 made Google the default search engine. Version 0.3.9 made Aurora open faster and browse faster: the window shows without waiting for the network route setup, the first screen loads less code, and the shield check is faster. Version 0.3.8 fixed mouse capture in browser games and recovery after a VPN drop. Version 0.3.7 fixed a crash when Google sign-in opened from a link that redirects. Version 0.3.6 moved to Electron 45.8.0 and added all macOS privacy usage keys. Version 0.3.5 finished automatic updates and made Google sign-in use one browser identity. Version 0.3.4 added the new Home page. Version 0.3.3 fixed Google sign-in windows and a macOS crash when a sign-in window closed. Version 0.3.2 added automatic updates. Version 0.3.1 fixed the macOS app signature. Version 0.3.0 added macOS builds. Version 0.2.0 added automatic VPN recovery and a downloads panel. Version 0.1.0 added the network shield, built-in Cloudflare WARP VPN, custom proxy, and Google sign-in.</p>
+        <p class="previous" id="previous-notes">Version 0.3.14 gave Aurora a cleaner look: an ink palette, hairline borders, one aurora-green accent, a left-aligned Home page, a flat mark, and calmer motion. Version 0.3.13 added a full graphics revamp: a new window look, a HyperFrames-rendered aurora loop on the Home page, a Home button in the toolbar, and smoother animations. Version 0.3.12 added camera access for websites with a per-site prompt. Version 0.3.11 made the ad blocker much stronger: full EasyList and EasyPrivacy lists, hidden ad spaces, and no YouTube video ads. Version 0.3.10 made Google the default search engine. Version 0.3.9 made Aurora open faster and browse faster: the window shows without waiting for the network route setup, the first screen loads less code, and the shield check is faster. Version 0.3.8 fixed mouse capture in browser games and recovery after a VPN drop. Version 0.3.7 fixed a crash when Google sign-in opened from a link that redirects. Version 0.3.6 moved to Electron 45.8.0 and added all macOS privacy usage keys. Version 0.3.5 finished automatic updates and made Google sign-in use one browser identity. Version 0.3.4 added the new Home page. Version 0.3.3 fixed Google sign-in windows and a macOS crash when a sign-in window closed. Version 0.3.2 added automatic updates. Version 0.3.1 fixed the macOS app signature. Version 0.3.0 added macOS builds. Version 0.2.0 added automatic VPN recovery and a downloads panel. Version 0.1.0 added the network shield, built-in Cloudflare WARP VPN, custom proxy, and Google sign-in.</p>
       </section>
 
       <h2>Good to know</h2>
@@ -315,7 +314,7 @@
         <li>The Home page backdrop is an animated aurora loop made with HyperFrames and built into the app. It needs no network connection and turns off when Reduce Motion is on.</li>
         <li>The built-in VPN uses Cloudflare's free WARP network through the open-source usque client. No account is needed.</li>
         <li>Aurora is ad-hoc signed, not notarized by Apple. A browser download can trigger a macOS malware warning. The Terminal install above avoids it.</li>
-        <li>Version 0.3.5 and newer update themselves. If the automatic update does not start on version 0.3.4 or older, install 0.3.14 once by hand. After that, updates install automatically.</li>
+        <li>Version 0.3.5 and newer update themselves. If the automatic update does not start on version 0.3.4 or older, install 0.3.15 once by hand. After that, updates install automatically.</li>
         <li>Updates use your current connection, so Aurora VPN and proxy settings apply to update downloads.</li>
         <li>This page is the release feed. New versions and their notes appear here.</li>
       </ul>
