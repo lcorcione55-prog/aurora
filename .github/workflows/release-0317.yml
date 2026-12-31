@@ -1,0 +1,77 @@
+name: Release 0.3.17
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release-0317.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download and verify files
+        env:
+          UA: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
+        run: |
+          set -euo pipefail
+          mkdir -p dl
+          get() { curl -fsSL --retry 4 --retry-delay 3 -A "$UA" "$1" -o "dl/$2"; }
+          get 'https://tmpfiles.org/dl/1798750443.1239ecbbb9eed534/wBeoAfkAHaOr/arm64.part.0' arm64.part.0
+          get 'https://tmpfiles.org/dl/1798750447.8000dafa1d9cde4a/wGefAIkTH7PH/arm64.part.1' arm64.part.1
+          get 'https://tmpfiles.org/dl/1798750451.961ec115ba247d7b/wZe4AbkwTLMb/arm64.part.2' arm64.part.2
+          get 'https://tmpfiles.org/dl/1798750453.ea454092b143a2ce/weeNAfk4TRTb/arm64.part.3' arm64.part.3
+          get 'https://tmpfiles.org/dl/1798750457.8677b1dbe27eebe0/wve4Adk0TYYO/x64.part.0' x64.part.0
+          get 'https://tmpfiles.org/dl/1798750461.9b877b87fea0e971/wheJA5kmTQ4t/x64.part.1' x64.part.1
+          get 'https://tmpfiles.org/dl/1798750466.97a37e851d1a12ce/weeIA1kLdAlq/x64.part.2' x64.part.2
+          get 'https://tmpfiles.org/dl/1798750468.50fab096fe4f9820/wreaAMkjdUMs/x64.part.3' x64.part.3
+          get 'https://tmpfiles.org/dl/1798750469.a85bbc4fd4502dec/wZelANkedRLP/site.zip' site.zip
+          cat dl/arm64.part.0 dl/arm64.part.1 dl/arm64.part.2 dl/arm64.part.3 > Aurora-0.3.17-arm64-mac.zip
+          cat dl/x64.part.0 dl/x64.part.1 dl/x64.part.2 dl/x64.part.3 > Aurora-0.3.17-mac.zip
+          echo '7f01bf5de8689f69a27db3268c5f16b9f68501c8bfb254df2548f35080d2a9be  Aurora-0.3.17-arm64-mac.zip' | sha256sum -c -
+          echo 'da0bd5c88dd4f6f83ca8cd35f4db55f8d70c6e20c1aceb26f121f5b5d0ee0a7e  Aurora-0.3.17-mac.zip' | sha256sum -c -
+          unzip -j -o dl/site.zip -d site
+          echo 'b0250608a8407ed35f85771ece34764403b6e4ea61e130ecc4aa946993bf028d  site/index.html' | sha256sum -c -
+          echo '7cc14d6111590180d78cf7a01268c4c68204f171c218f5da17ecc496a0d3fc2f  site/install-mac.sh' | sha256sum -c -
+          echo 'c47bb4fe65814661037480ba06e5a4e65ac908ffdb3785193c52ad6c09e79139  site/latest.json' | sha256sum -c -
+          ls -l Aurora-0.3.17-arm64-mac.zip Aurora-0.3.17-mac.zip
+
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          up() {
+            curl -fsS -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              -H "Content-Type: $3" \
+              --data-binary "@$1" \
+              "https://uploads.github.com/repos/lcorcione55-prog/aurora/releases/505822539/assets?name=$2" > /dev/null
+            echo "uploaded $2"
+          }
+          up Aurora-0.3.17-arm64-mac.zip Aurora-0.3.17-arm64-mac.zip application/zip
+          up Aurora-0.3.17-mac.zip Aurora-0.3.17-mac.zip application/zip
+          up site/latest.json latest.json application/json
+
+      - name: Publish site files
+        run: |
+          set -euo pipefail
+          cp site/index.html index.html
+          cp site/install-mac.sh install-mac.sh
+          cp site/latest.json latest.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html install-mac.sh latest.json
+          git commit -m 'Publish 0.3.17 update site files'
+          git push origin main
