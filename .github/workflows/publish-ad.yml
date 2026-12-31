@@ -1,0 +1,47 @@
+name: Publish site ad
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-ad.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download and verify files
+        run: |
+          set -euo pipefail
+          mkdir -p dl
+          get() { curl -fsSL --retry 4 --retry-delay 3 "$1" -o "dl/$2"; }
+          get 'https://tmpfiles.org/dl/1798758127.c3aa72c112143177/w1eLAaxzL84Y/aurora-ad.mp4' aurora-ad.mp4
+          get 'https://tmpfiles.org/dl/1798758132.94bb4dbb31a2eb42/wDeqAHx7LtqN/aurora-ad-poster.jpg' aurora-ad-poster.jpg
+          get 'https://tmpfiles.org/dl/1798758177.e773c4d95708ecce/wuezA3x6Jlly/site-index.html.gz' site-index.html.gz
+          gunzip -c dl/site-index.html.gz > dl/index.html
+          echo '6f2eb8a0124a949460a52201a4fad7da938eff2445296e1d25c56403fdb10abb  dl/aurora-ad.mp4' | sha256sum -c -
+          echo '8e48a77b8f49880f8c0f72abe3ffbe737d3ad9cea6b2fda43be4e77d58ab0399  dl/aurora-ad-poster.jpg' | sha256sum -c -
+          echo 'be3151a0d85c7328a3dc6ae0bcc778b52be96b78375512f40bf919d512ae7cf0  dl/index.html' | sha256sum -c -
+          ls -l dl
+
+      - name: Publish site files
+        run: |
+          set -euo pipefail
+          cp dl/aurora-ad.mp4 aurora-ad.mp4
+          cp dl/aurora-ad-poster.jpg aurora-ad-poster.jpg
+          cp dl/index.html index.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add aurora-ad.mp4 aurora-ad-poster.jpg index.html
+          git commit -m 'Add the Aurora ad to the site'
+          git push origin main
