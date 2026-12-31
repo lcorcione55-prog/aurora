@@ -9,17 +9,20 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <style>
       :root {
-        --ink: #eef3ff;
-        --muted: #95a2c0;
-        --dim: #7486a6;
-        --line: rgba(255, 255, 255, 0.09);
-        --line-strong: rgba(255, 255, 255, 0.16);
-        --panel: rgba(15, 23, 42, 0.72);
+        /* Ink ramp, matched to the Aurora app */
+        --deep: #07080d;
+        --ground: #0b0d14;
+        --card: #11141c;
+        --raised: #1a1e28;
+        --ink: #eef0f5;
+        --muted: #a3a9b8;
+        --dim: #7a8296;
+        --line: rgba(238, 240, 245, 0.08);
+        --line-strong: rgba(238, 240, 245, 0.14);
         --accent: #5eead4;
-        --accent-2: #7dd3fc;
-        --accent-3: #818cf8;
-        --pink: #f0abfc;
-        --ground: #05080f;
+        --accent-ink: #07131a;
+        --positive: #4cc38a;
+        --danger: #e5484d;
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
       }
       * { box-sizing: border-box; }
@@ -33,242 +36,207 @@
         -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
       }
-      .bg {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        background:
-          radial-gradient(58rem 30rem at 78% -12%, rgba(45, 212, 191, 0.22), transparent 65%),
-          radial-gradient(52rem 32rem at 6% 12%, rgba(99, 102, 241, 0.2), transparent 65%),
-          radial-gradient(44rem 26rem at 92% 88%, rgba(129, 140, 248, 0.16), transparent 65%);
-      }
-      main { max-width: 56rem; margin: 0 auto; padding: 3.2rem 1.5rem 4.5rem; }
+      main { max-width: 56rem; margin: 0 auto; padding: 3rem 1.5rem 4.5rem; }
 
       .hero {
-        position: relative;
-        padding: 1.7rem 1.8rem 1.8rem;
+        padding: 1.5rem 1.75rem;
         border: 1px solid var(--line);
-        border-radius: 1.4rem;
-        background:
-          radial-gradient(34rem 16rem at 8% 0%, rgba(94, 234, 212, 0.14), transparent 70%),
-          linear-gradient(180deg, rgba(21, 31, 54, 0.86), rgba(11, 17, 31, 0.86));
-        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        animation: rise 0.6s var(--ease) both;
+        border-radius: 0.875rem;
+        background: var(--card);
       }
       .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-      .brand { display: flex; align-items: center; gap: 0.95rem; }
-      .brand-mark {
-        display: grid;
-        place-items: center;
-        width: 58px;
-        height: 58px;
-        border-radius: 18px;
-        border: 1px solid var(--line-strong);
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
-        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4), 0 0 38px rgba(94, 234, 212, 0.22);
-      }
-      .brand-mark img { width: 42px; height: 42px; border-radius: 12px; display: block; }
+      .brand { display: flex; align-items: center; gap: 0.75rem; }
+      .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; }
+      .brand-mark img { width: 40px; height: 40px; border-radius: 0.625rem; display: block; }
       h1 {
         margin: 0;
-        font-size: 2.1rem;
-        line-height: 1.05;
-        letter-spacing: -0.045em;
-        font-weight: 800;
-        background: linear-gradient(100deg, #ffffff 8%, #a7f3e7 55%, #c7d2fe 92%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+        color: var(--ink);
+        font-size: 1.75rem;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        font-weight: 600;
       }
       .brand-sub {
-        margin: 0.2rem 0 0;
-        color: var(--muted);
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.68rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
+        margin: 0.15rem 0 0;
+        color: var(--dim);
+        font-size: 0.8125rem;
+        line-height: 1.4;
       }
       .chip {
-        font-size: 0.76rem;
-        color: #c7fff6;
-        border: 1px solid rgba(94, 234, 212, 0.32);
-        background: rgba(94, 234, 212, 0.1);
-        padding: 0.28rem 0.72rem;
-        border-radius: 999px;
+        font-size: 0.75rem;
+        color: var(--dim);
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-weight: 600;
+        font-variant-numeric: tabular-nums;
         white-space: nowrap;
       }
-      .tagline { color: #cfd9f0; margin: 1.2rem 0 0.5rem; font-size: 1.06rem; max-width: 46rem; }
-      .lead { color: var(--muted); font-size: 0.86rem; margin: 0; }
+      .tagline { color: var(--muted); margin: 1.25rem 0 0.5rem; font-size: 1rem; max-width: 46rem; }
+      .lead { color: var(--dim); font-size: 0.8125rem; margin: 0; font-variant-numeric: tabular-nums; }
 
       h2 {
         display: flex;
         align-items: center;
-        gap: 0.6rem;
-        font-size: 0.76rem;
-        text-transform: uppercase;
-        letter-spacing: 0.15em;
-        color: #8ea0c2;
-        margin: 2.5rem 0 0.9rem;
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        gap: 0.75rem;
+        font-size: 0.875rem;
+        color: var(--muted);
+        margin: 2.5rem 0 0.75rem;
         font-weight: 600;
       }
       h2::after {
         content: "";
         flex: 1;
         height: 1px;
-        background: linear-gradient(90deg, var(--line), transparent);
+        background: var(--line);
       }
 
       .panel {
-        background: linear-gradient(180deg, rgba(19, 27, 48, 0.86), rgba(11, 17, 31, 0.9));
+        background: var(--card);
         border: 1px solid var(--line);
-        border-radius: 1.15rem;
-        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        animation: rise 0.6s var(--ease) both;
-        animation-delay: 0.06s;
+        border-radius: 0.875rem;
       }
 
-      .download-card { padding: 1.4rem; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.95fr); align-items: start; }
-      .kicker { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
-      .download-card h3, .fix-card h3 { margin: 0.25rem 0 0.2rem; font-size: 1.28rem; letter-spacing: -0.025em; }
-      .download-card .sub, .fix-card .sub { color: var(--muted); font-size: 0.86rem; margin: 0 0 1rem; }
-      .download-buttons { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 0.9rem; }
+      .download-card { padding: 1.5rem; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.95fr); align-items: start; }
+      .kicker { color: var(--dim); font-size: 0.8125rem; line-height: 1.4; }
+      .download-card h3, .fix-card h3 { margin: 0.25rem 0; font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
+      .download-card .sub, .fix-card .sub { color: var(--muted); font-size: 0.875rem; margin: 0 0 1rem; }
+      .download-buttons { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.875rem; }
       .download {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 0.45rem;
+        gap: 0.5rem;
         width: 100%;
-        background: linear-gradient(135deg, #5eead4, #7dd3fc);
-        color: #04131b;
+        min-height: 44px;
+        background: var(--accent);
+        color: var(--accent-ink);
         text-decoration: none;
-        font-weight: 800;
-        font-size: 0.95rem;
-        padding: 0.78rem 1rem;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        padding: 0.625rem 1.25rem;
         border: 1px solid transparent;
-        border-radius: 0.78rem;
-        box-shadow: 0 12px 28px rgba(94, 234, 212, 0.2);
-        transition: transform 0.18s var(--ease), filter 0.18s ease, box-shadow 0.18s ease;
+        border-radius: 0.5rem;
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, filter 140ms ease, transform 140ms ease;
       }
-      .download.alt { background: rgba(255, 255, 255, 0.055); color: #eaf2ff; border-color: var(--line-strong); box-shadow: none; }
-      .download:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 16px 34px rgba(94, 234, 212, 0.28); }
-      .download.alt:hover { background: rgba(255, 255, 255, 0.09); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3); }
-      .download:active { transform: translateY(0) scale(0.985); }
-      .download small { font-weight: 600; opacity: 0.72; }
+      .download.alt { background: var(--raised); color: var(--ink); border-color: var(--line-strong); font-weight: 500; }
+      .download:hover { filter: brightness(1.08); }
+      .download.alt:hover { background: #222733; filter: none; }
+      .download:active { transform: scale(0.98); }
+      .download small { font-weight: 400; opacity: 0.72; font-variant-numeric: tabular-nums; }
       .hash {
         color: var(--dim);
-        font-size: 0.68rem;
-        margin: 0.4rem 0 0;
+        font-size: 0.6875rem;
+        margin: 0.5rem 0 0;
         line-height: 1.5;
         overflow-wrap: anywhere;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       }
-      .hash strong { color: #aab9d4; font-weight: 600; }
-      .steps { margin: 0; padding-left: 1.15rem; color: #b8c4e0; font-size: 0.88rem; }
-      .steps li { margin: 0.55rem 0; }
-      .steps li::marker { color: var(--accent); font-weight: 700; }
+      .hash strong { color: var(--muted); font-weight: 500; }
+      .steps { margin: 0; padding-left: 1.125rem; color: var(--muted); font-size: 0.875rem; }
+      .steps li { margin: 0.5rem 0; }
+      .steps li::marker { color: var(--dim); }
+      .steps strong { color: var(--ink); font-weight: 500; }
       code {
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.88em;
-        background: #131a2d;
+        font-size: 0.875em;
+        background: var(--raised);
         border: 1px solid var(--line);
-        border-radius: 0.4rem;
-        padding: 0.08rem 0.38rem;
+        border-radius: 0.25rem;
+        padding: 0.0625rem 0.375rem;
         white-space: nowrap;
-        color: #d9e3fb;
+        color: var(--ink);
       }
-      .notice { color: var(--muted); font-size: 0.82rem; margin: 0.9rem 0 0; line-height: 1.6; }
+      .notice { color: var(--dim); font-size: 0.8125rem; margin: 0.875rem 0 0; line-height: 1.6; }
 
-      .fix-card { padding: 1.4rem; }
-      .command-row { display: flex; gap: 0.55rem; align-items: stretch; margin: 0.6rem 0 0.9rem; flex-wrap: wrap; }
+      .fix-card { padding: 1.5rem; }
+      .command-row { display: flex; gap: 0.5rem; align-items: stretch; margin: 0.625rem 0 0.875rem; flex-wrap: wrap; }
       .command {
         flex: 1 1 18rem;
         min-width: 0;
         white-space: pre-wrap;
         overflow-wrap: anywhere;
-        font-size: 0.8rem;
-        padding: 0.62rem 0.72rem;
+        font-size: 0.8125rem;
+        padding: 0.625rem 0.75rem;
         line-height: 1.5;
-        color: #d9e3fb;
-        background: #101728;
+        color: var(--ink);
+        background: var(--deep);
         border: 1px solid var(--line);
-        border-radius: 0.55rem;
+        border-radius: 0.5rem;
       }
       .copy {
         flex: 0 0 auto;
         cursor: pointer;
         font: inherit;
-        font-size: 0.78rem;
-        font-weight: 800;
-        color: #04131b;
-        background: linear-gradient(135deg, #5eead4, #7dd3fc);
-        border: 1px solid transparent;
-        border-radius: 0.55rem;
-        padding: 0.5rem 0.9rem;
-        transition: transform 0.16s var(--ease), filter 0.16s ease;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--ink);
+        background: var(--raised);
+        border: 1px solid var(--line-strong);
+        border-radius: 0.5rem;
+        padding: 0.5rem 0.875rem;
+        transition: background-color 140ms ease, transform 140ms ease;
       }
-      .copy:hover { filter: brightness(1.06); transform: translateY(-1px); }
-      .copy:active { transform: scale(0.96); }
+      .copy:hover { background: #222733; }
+      .copy:active { transform: scale(0.98); }
       .fix-card .steps { margin-top: 0.25rem; }
 
-      .notes { padding: 1.35rem 1.45rem; }
-      .notes ul { margin: 0.35rem 0 0; padding-left: 1.1rem; }
-      .notes li { color: #dde5f7; margin: 0.65rem 0; }
-      .notes li::marker { color: var(--accent); }
+      .notes { padding: 1.25rem 1.5rem; }
+      .notes ul { margin: 0.25rem 0 0; padding-left: 1.125rem; }
+      .notes li { color: var(--ink); margin: 0.625rem 0; }
+      .notes li::marker { color: var(--dim); }
       .notes .previous {
-        color: var(--muted);
-        font-size: 0.86rem;
+        color: var(--dim);
+        font-size: 0.8125rem;
         margin: 1rem 0 0;
-        padding-top: 0.95rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
       }
-      .facts { color: #aeb9d4; font-size: 0.9rem; padding: 1.1rem 1.35rem 1.1rem 2.2rem; margin: 0; }
-      .facts li { margin: 0.6rem 0; }
-      .facts li::marker { color: var(--accent-3); }
-
-      footer { margin-top: 2.8rem; padding-top: 1.1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem; }
-      footer a { color: #99f6e4; text-decoration: none; }
-      footer a:hover { text-decoration: underline; }
-
-      @keyframes rise {
-        from { opacity: 0; transform: translateY(16px); }
-        to { opacity: 1; transform: translateY(0); }
+      .facts { color: var(--muted); font-size: 0.875rem; padding: 1rem 1.5rem 1rem 2.25rem; margin: 0; list-style: none; }
+      .facts li { position: relative; margin: 0.625rem 0; }
+      .facts li::before {
+        content: "";
+        position: absolute;
+        left: -1rem;
+        top: 0.55em;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--dim);
       }
+
+      footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--dim); font-size: 0.8125rem; }
+      footer a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 2px; }
+      footer a:hover { text-decoration-color: var(--ink); }
 
       @media (max-width: 760px) {
-        main { padding-top: 1.6rem; }
-        .hero { padding: 1.3rem 1.2rem; }
-        h1 { font-size: 1.8rem; }
+        main { padding-top: 1.5rem; }
+        .hero { padding: 1.25rem; }
+        h1 { font-size: 1.5rem; }
         .download-card { grid-template-columns: 1fr; }
+        .download { padding: 0.625rem 1rem; font-size: 0.875rem; gap: 0.375rem; }
       }
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .hero, .panel { animation: none; }
         .download, .copy { transition: none; }
       }
     </style>
   </head>
   <body>
-    <div class="bg" aria-hidden="true"></div>
     <main>
       <header class="hero">
         <div class="hero-top">
           <div class="brand">
-            <span class="brand-mark"><img src="icon.svg" alt="" width="42" height="42" /></span>
+            <span class="brand-mark"><img src="icon.svg" alt="" width="40" height="40" /></span>
             <div>
               <h1>Aurora</h1>
               <p class="brand-sub">Desktop browser for macOS</p>
             </div>
           </div>
-          <span class="chip" id="version">version 0.3.13</span>
+          <span class="chip" id="version">Version 0.3.14</span>
         </div>
         <p class="tagline">
-          A desktop web browser with a fresh new look, real tabs, a network shield, built-in Cloudflare WARP VPN, and automatic updates. Now available on macOS.
+          A web browser for macOS with real tabs, a network shield that blocks ads and trackers, a built-in Cloudflare WARP VPN, and automatic updates.
         </p>
-        <p class="lead" id="released">Version 0.3.13 · Dec 31, 2026.</p>
+        <p class="lead" id="released">Version 0.3.14 · Dec 31, 2026</p>
       </header>
 
       <h2>Download</h2>
@@ -278,17 +246,17 @@
           <h3>macOS 13 or later</h3>
           <p class="sub">Choose the build for your Mac. Both include the full browser.</p>
           <div class="download-buttons">
-            <a class="download" id="download-arm64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.13/Aurora-0.3.13-arm64-mac.zip" download>
+            <a class="download" id="download-arm64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.14/Aurora-0.3.14-arm64-mac.zip" download>
               <span id="download-arm64-label">Download for Apple Silicon</span>
               <small id="download-arm64-size">(126 MB)</small>
             </a>
-            <a class="download alt" id="download-x64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.13/Aurora-0.3.13-mac.zip" download>
+            <a class="download alt" id="download-x64" href="https://github.com/lcorcione55-prog/aurora/releases/download/v0.3.14/Aurora-0.3.14-mac.zip" download>
               <span id="download-x64-label">Download for Intel</span>
-              <small id="download-x64-size">(132 MB)</small>
+              <small id="download-x64-size">(131 MB)</small>
             </a>
           </div>
-          <p class="hash"><strong>Apple Silicon SHA-256</strong> <span id="hash-arm64">dfc163fccfa51c11d0acfb06240d423dfe34b425c77b94527b410d131b627e51</span></p>
-          <p class="hash"><strong>Intel SHA-256</strong> <span id="hash-x64">4d528dc94cf00ed22c485bc97636fd54b4442db8140608019b40efdd681459d4</span></p>
+          <p class="hash"><strong>Apple Silicon SHA-256</strong> <span id="hash-arm64">39f4aa0318fdfd26b8d1f8016ec4b87547ad96dbe59c328f0ac865f81952fac6</span></p>
+          <p class="hash"><strong>Intel SHA-256</strong> <span id="hash-x64">9d4c78b779c89a0abe7b70b4d0ed18e6c2411045125cfac8fe01a3bbc48bf898</span></p>
         </div>
         <div>
           <ol class="steps">
@@ -323,19 +291,19 @@
         </div>
       </section>
 
-      <h2>What's new in 0.3.13</h2>
+      <h2>What's new in 0.3.14</h2>
       <section class="panel notes" aria-live="polite">
         <ul id="notes-list">
-          <li>Aurora has a new look. The window frame, tabs, address bar, side panels, error page, and Home page are redesigned with soft aurora light, glass cards, and clearer focus rings.</li>
-          <li>The Home page now plays a live animated aurora backdrop. It is a HyperFrames composition rendered to an 8-second seamless loop and built into the app, so it needs no network connection. The middle stays dark so the search box stays easy to read.</li>
-          <li>A new Home button in the toolbar takes you back to the Aurora Home page from any tab.</li>
-          <li>The Home page shows a shortcut hint for the address bar: Command-L on a Mac, Ctrl+L on other systems.</li>
-          <li>Tabs, side panels, page changes, buttons, and the search box now animate smoothly. Aurora turns these animations off when Reduce Motion is on in macOS.</li>
-          <li>Home page shortcut tiles have clearer icons and a hover lift. The Shield and Downloads panels have more space, larger switches, and cleaner sections.</li>
+          <li>Aurora has a cleaner look. The window frame, tabs, address bar, Home page, side panels, and update page now use a dark ink palette, quiet hairline borders, and one aurora-green accent. Teal, blue, and pink gradients, glowing buttons, gradient text, and glass blur cards are gone.</li>
+          <li>The Home page layout changed. The search box, shortcut links, and Aurora pages sit in a left column on a dark scrim. The aurora loop plays on the right as the one bright element, with softer color.</li>
+          <li>Labels and headings use calmer type. Headings are no longer heavy, labels are no longer uppercase with wide letter spacing, and status counts such as blocked requests and the download count are quiet monospaced text.</li>
+          <li>The Shield and Downloads panels have a simpler switch, flatter toggles, and solid accent bars. The shield card no longer pulses.</li>
+          <li>Animations are shorter and calmer. Aurora uses one easing curve, keeps hover feedback to small color changes, and removes floating, pulsing, and rotating motion. Reduce Motion still turns all motion off.</li>
+          <li>The Aurora mark is now a flat glyph in one color. The app icon and update page use the same flat mark.</li>
           <li>Aurora still runs on Electron 45.8.0. It checks the file size, SHA-256 hash, version, and macOS signature before it installs an update.</li>
-          <li>Version 0.3.5 and later install updates automatically when you quit. If the update does not start by itself on version 0.3.4 or older, install 0.3.13 once by hand.</li>
+          <li>Version 0.3.5 and later install updates automatically when you quit. If the update does not start by itself on version 0.3.4 or older, install 0.3.14 once by hand.</li>
         </ul>
-        <p class="previous" id="previous-notes">Version 0.3.12 added camera access for websites with a per-site prompt. Version 0.3.11 made the ad blocker much stronger: full EasyList and EasyPrivacy lists, hidden ad spaces, and no YouTube video ads. Version 0.3.10 made Google the default search engine. Version 0.3.9 made Aurora open faster and browse faster: the window shows without waiting for the network route setup, the first screen loads less code, and the shield check is faster. Version 0.3.8 fixed mouse capture in browser games and recovery after a VPN drop. Version 0.3.7 fixed a crash when Google sign-in opened from a link that redirects. Version 0.3.6 moved to Electron 45.8.0 and added all macOS privacy usage keys. Version 0.3.5 finished automatic updates and made Google sign-in use one browser identity. Version 0.3.4 added the new Home page. Version 0.3.3 fixed Google sign-in windows and a macOS crash when a sign-in window closed. Version 0.3.2 added automatic updates. Version 0.3.1 fixed the macOS app signature. Version 0.3.0 added macOS builds. Version 0.2.0 added automatic VPN recovery and a downloads panel. Version 0.1.0 added the network shield, built-in Cloudflare WARP VPN, custom proxy, and Google sign-in.</p>
+        <p class="previous" id="previous-notes">Version 0.3.13 added a full graphics revamp: a new window look, a HyperFrames-rendered aurora loop on the Home page, a Home button in the toolbar, and smoother animations. Version 0.3.12 added camera access for websites with a per-site prompt. Version 0.3.11 made the ad blocker much stronger: full EasyList and EasyPrivacy lists, hidden ad spaces, and no YouTube video ads. Version 0.3.10 made Google the default search engine. Version 0.3.9 made Aurora open faster and browse faster: the window shows without waiting for the network route setup, the first screen loads less code, and the shield check is faster. Version 0.3.8 fixed mouse capture in browser games and recovery after a VPN drop. Version 0.3.7 fixed a crash when Google sign-in opened from a link that redirects. Version 0.3.6 moved to Electron 45.8.0 and added all macOS privacy usage keys. Version 0.3.5 finished automatic updates and made Google sign-in use one browser identity. Version 0.3.4 added the new Home page. Version 0.3.3 fixed Google sign-in windows and a macOS crash when a sign-in window closed. Version 0.3.2 added automatic updates. Version 0.3.1 fixed the macOS app signature. Version 0.3.0 added macOS builds. Version 0.2.0 added automatic VPN recovery and a downloads panel. Version 0.1.0 added the network shield, built-in Cloudflare WARP VPN, custom proxy, and Google sign-in.</p>
       </section>
 
       <h2>Good to know</h2>
@@ -347,7 +315,7 @@
         <li>The Home page backdrop is an animated aurora loop made with HyperFrames and built into the app. It needs no network connection and turns off when Reduce Motion is on.</li>
         <li>The built-in VPN uses Cloudflare's free WARP network through the open-source usque client. No account is needed.</li>
         <li>Aurora is ad-hoc signed, not notarized by Apple. A browser download can trigger a macOS malware warning. The Terminal install above avoids it.</li>
-        <li>Version 0.3.5 and newer update themselves. If the automatic update does not start on version 0.3.4 or older, install 0.3.13 once by hand. After that, updates install automatically.</li>
+        <li>Version 0.3.5 and newer update themselves. If the automatic update does not start on version 0.3.4 or older, install 0.3.14 once by hand. After that, updates install automatically.</li>
         <li>Updates use your current connection, so Aurora VPN and proxy settings apply to update downloads.</li>
         <li>This page is the release feed. New versions and their notes appear here.</li>
       </ul>
@@ -383,12 +351,12 @@
         if (key === shownKey) return;
         shownKey = key;
 
-        if (release.version) byId('version').textContent = 'version ' + release.version;
+        if (release.version) byId('version').textContent = 'Version ' + release.version;
         const when = release.publishedAt ? new Date(release.publishedAt) : null;
         byId('released').textContent = 'Version ' + release.version +
           (when && !Number.isNaN(when.getTime())
             ? ' · ' + when.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
-            : '') + '.';
+            : '');
 
         setDownload('arm64', 'Apple Silicon', downloads['macos-arm64'], release.version);
         setDownload('x64', 'Intel', downloads['macos-x64'], release.version);
